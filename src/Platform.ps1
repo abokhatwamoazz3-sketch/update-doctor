@@ -109,7 +109,7 @@ function Get-UdFolderInfo {
     return [pscustomobject]@{ Exists = $true; Size = $size; LastWrite = $last }
 }
 
-function Test-UdPath { param([Parameter(Mandatory)][string]$Path) return (Test-Path -LiteralPath $Path) }
+function Test-UdPath { param([Parameter(Mandatory)][string]$Path); return (Test-Path -LiteralPath $Path) }
 
 function Rename-UdFolder {
     param([Parameter(Mandatory)][string]$Path, [Parameter(Mandatory)][string]$NewName)

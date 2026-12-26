@@ -1,7 +1,7 @@
 # Every check against made-up PCs (tests/Profiles.ps1).
 
-function Get-UdTestResult { param($Facts, [string]$Id) return @(Invoke-UdChecks -Facts $Facts -Only @($Id))[0].Result }
-function Get-UdTestEntry { param($Facts, [string]$Id) return @(Invoke-UdChecks -Facts $Facts -Only @($Id))[0] }
+function Get-UdTestResult { param($Facts, [string]$Id); return @(Invoke-UdChecks -Facts $Facts -Only @($Id))[0].Result }
+function Get-UdTestEntry { param($Facts, [string]$Id); return @(Invoke-UdChecks -Facts $Facts -Only @($Id))[0] }
 
 It 'every check is complete and has a unique id' {
     Assert-Equal 9 @(Get-UdChecks).Count

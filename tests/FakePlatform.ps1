@@ -31,7 +31,7 @@ function Reset-UdFake {
     foreach ($k in $Options.Keys) { $script:Fake[$k] = $Options[$k] }
 }
 
-function Add-UdCall { param([string]$Text) [void]$script:Fake.Calls.Add($Text) }
+function Add-UdCall { param([string]$Text); [void]$script:Fake.Calls.Add($Text) }
 
 function Test-UdAdmin { return [bool]$script:Fake.Admin }
 function Get-UdNow { return $script:Fake.Now }
@@ -58,14 +58,14 @@ function Get-UdFailureEvents {
 }
 
 function Get-UdRebootFlags { return @($script:Fake.RebootFlags) }
-function Get-UdDrive { param([string]$Drive) return [pscustomobject]@{ Name = 'C:\'; Size = $script:Fake.Size; Free = $script:Fake.Free } }
+function Get-UdDrive { param([string]$Drive); return [pscustomobject]@{ Name = 'C:\'; Size = $script:Fake.Size; Free = $script:Fake.Free } }
 
 function Get-UdFolderInfo {
     param([string]$Path)
     if (-not $script:Fake.Folders[$Path]) { return [pscustomobject]@{ Exists = $false; Size = [int64]0; LastWrite = $null } }
     return [pscustomobject]@{ Exists = $true; Size = $script:Fake.CacheSize; LastWrite = $script:Fake.Now.AddDays(-2) }
 }
-function Test-UdPath { param([string]$Path) return [bool]$script:Fake.Folders[$Path] }
+function Test-UdPath { param([string]$Path); return [bool]$script:Fake.Folders[$Path] }
 function Rename-UdFolder {
     param([string]$Path, [string]$NewName)
     if (-not $script:Fake.Folders[$Path]) { throw "Cannot find $Path" }
@@ -80,15 +80,15 @@ function Get-UdFileTail {
     return @()
 }
 
-function Get-UdServiceStartType { param([string]$Name) return $script:Fake.StartTypes[$Name] }
-function Get-UdServiceStatus { param([string]$Name) return $script:Fake.Status[$Name] }
+function Get-UdServiceStartType { param([string]$Name); return $script:Fake.StartTypes[$Name] }
+function Get-UdServiceStatus { param([string]$Name); return $script:Fake.Status[$Name] }
 function Set-UdServiceStartType {
     param([string]$Name, [string]$StartType)
     Add-UdCall ('starttype ' + $Name + ' ' + $StartType)
     $script:Fake.StartTypes[$Name] = $StartType
 }
-function Stop-UdService { param([string]$Name) Add-UdCall ('stop ' + $Name); $script:Fake.Status[$Name] = 'Stopped' }
-function Start-UdService { param([string]$Name) Add-UdCall ('start ' + $Name); $script:Fake.Status[$Name] = 'Running' }
+function Stop-UdService { param([string]$Name); Add-UdCall ('stop ' + $Name); $script:Fake.Status[$Name] = 'Stopped' }
+function Start-UdService { param([string]$Name); Add-UdCall ('start ' + $Name); $script:Fake.Status[$Name] = 'Running' }
 
 function Get-UdRegValue {
     param([string]$Path, [string]$Name)
@@ -100,5 +100,5 @@ function Get-UdRegValue {
 function Test-UdMetered { return $script:Fake.Metered }
 function Get-UdClockOffsetSeconds { return $script:Fake.ClockOffset }
 function Get-UdImageHealth { if ($null -eq $script:Fake.ImageHealth) { throw 'DISM is not available.' } return $script:Fake.ImageHealth }
-function Invoke-UdDism { param([string[]]$Arguments) Add-UdCall ('dism ' + ($Arguments -join ' ')); return $script:Fake.DismExit }
+function Invoke-UdDism { param([string[]]$Arguments); Add-UdCall ('dism ' + ($Arguments -join ' ')); return $script:Fake.DismExit }
 function Invoke-UdSfc { Add-UdCall 'sfc /scannow'; return $script:Fake.SfcExit }

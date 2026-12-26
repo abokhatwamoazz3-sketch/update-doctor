@@ -62,6 +62,8 @@ function Get-UdCategories {
         if (-not $cats.ContainsKey($c)) { $cats[$c] = @() }
         if ($cats[$c] -notcontains $f.Info.Hex) { $cats[$c] += $f.Info.Hex }
     }
+    # Same order on every PowerShell version and locale.
+    foreach ($k in @($cats.Keys)) { $cats[$k] = @([string[]]$cats[$k] | Sort-Object { [Convert]::ToUInt32(($_ -replace '^0x', ''), 16) }) }
     return $cats
 }
 

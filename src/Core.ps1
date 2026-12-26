@@ -26,7 +26,7 @@ function Register-UdCheck {
 }
 
 function Get-UdChecks { return @($script:UdChecks.Values) }
-function Get-UdCheck { param([string]$Id) return $script:UdChecks[$Id] }
+function Get-UdCheck { param([string]$Id); return $script:UdChecks[$Id] }
 
 function Get-UdCheckFiles {
     param([Parameter(Mandatory)][string]$Folder)
